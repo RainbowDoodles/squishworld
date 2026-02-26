@@ -1,0 +1,1241 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Squishworld 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink:#FFB3C6;--lav:#D4BBFF;--mint:#B8F0D4;--yel:#FFE599;--peach:#FFCBA4;--blue:#AADDFF;
+  --bg:#FFF5F9;--card:#ffffff;--text:#4A3060;--sub:#9070B0;--border:#EDD8F5;
+  --coin:#FFD700;--shadow:rgba(160,100,180,0.13);
+  --accent:#B06BFF;--accent2:#FF7BAC;
+}
+[data-theme="dark"] {
+  --bg:#1A0F2E;--card:#2A1A40;--text:#F0E0FF;--sub:#C0A0E0;--border:#3A2550;
+  --shadow:rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 10% 20%,rgba(255,179,198,.2) 0%,transparent 40%),radial-gradient(circle at 85% 10%,rgba(212,187,255,.2) 0%,transparent 35%),radial-gradient(circle at 70% 80%,rgba(184,240,212,.2) 0%,transparent 40%),radial-gradient(circle at 20% 85%,rgba(255,229,153,.2) 0%,transparent 35%);pointer-events:none;z-index:0}
+[data-theme="dark"] body::before{opacity:.4}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:2px solid var(--border);display:flex;align-items:center;gap:.75rem;padding:.7rem 1.2rem;flex-wrap:wrap;transition:background .3s,border-color .3s}
+.nav-logo{font-family:'Fredoka One',cursive;font-size:1.4rem;background:linear-gradient(135deg,#FF7BAC,#B06BFF,#5BBFFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap}
+.nav-coins{display:flex;align-items:center;gap:.35rem;background:linear-gradient(135deg,#FFE57A,#FFD700);color:#7A5000;font-weight:900;font-size:.9rem;padding:.35rem .9rem;border-radius:100px;box-shadow:0 2px 8px rgba(255,200,0,.3);cursor:pointer;transition:transform .15s}
+.nav-coins:hover{transform:scale(1.05)}
+.nav-coins span{font-size:1rem}
+.nav-tabs{display:flex;gap:.3rem;flex:1;justify-content:center;flex-wrap:wrap}
+.tab-btn{padding:.45rem 1rem;border-radius:100px;border:2px solid transparent;background:transparent;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:800;cursor:pointer;color:var(--sub);transition:all .2s}
+.tab-btn:hover,.tab-btn.active{background:var(--lav);color:var(--text);border-color:var(--accent)}
+[data-theme="dark"] .tab-btn:hover,[data-theme="dark"] .tab-btn.active{background:#3A2555}
+.nav-right{display:flex;align-items:center;gap:.5rem;margin-left:auto}
+.dark-toggle{background:none;border:2px solid var(--border);border-radius:100px;padding:.35rem .75rem;cursor:pointer;font-size:1rem;transition:all .2s;color:var(--text)}
+.dark-toggle:hover{border-color:var(--accent)}
+
+/* ── PAGES ── */
+.page{display:none;position:relative;z-index:1;padding:1.5rem 1rem 5rem;max-width:1200px;margin:0 auto;animation:fadeUp .3s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SHOP PAGE ── */
+.shop-header{text-align:center;padding:1rem 0 1.5rem}
+.shop-title{font-family:'Fredoka One',cursive;font-size:clamp(2rem,6vw,3.5rem);background:linear-gradient(135deg,#FF7BAC,#B06BFF,#5BBFFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.shop-subtitle{color:var(--sub);font-weight:700;margin-top:.3rem}
+.daily-deal{background:linear-gradient(135deg,#FF7BAC,#FFB347);color:white;border-radius:20px;padding:1rem 1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.deal-label{font-family:'Fredoka One',cursive;font-size:1.1rem;flex:1}
+.deal-timer{background:rgba(255,255,255,.25);border-radius:100px;padding:.3rem .8rem;font-size:.8rem;font-weight:800;font-family:monospace}
+
+.controls{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem;align-items:center}
+.search-wrap{position:relative;flex:1 1 220px}
+.search-wrap input{width:100%;padding:.65rem 1rem .65rem 2.6rem;border-radius:100px;border:2.5px solid var(--border);background:var(--card);font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;color:var(--text);outline:none;transition:border .2s,box-shadow .2s}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(176,107,255,.12)}
+.search-wrap .sicon{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);pointer-events:none}
+.sort-select{padding:.65rem 1rem;border-radius:100px;border:2.5px solid var(--border);background:var(--card);font-family:'Nunito',sans-serif;font-weight:700;color:var(--text);font-size:.85rem;outline:none;cursor:pointer}
+.filter-row{display:flex;gap:.4rem;flex-wrap:wrap}
+.filter-btn{padding:.45rem 1rem;border-radius:100px;border:2px solid var(--border);background:var(--card);font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;cursor:pointer;color:var(--sub);transition:all .2s}
+.filter-btn:hover,.filter-btn.active{border-color:var(--accent);background:var(--lav);color:var(--text)}
+[data-theme="dark"] .filter-btn:hover,[data-theme="dark"] .filter-btn.active{background:#3A2555;color:var(--text)}
+.rarity-filter{padding:.45rem 1rem;border-radius:100px;border:2px solid transparent;font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;cursor:pointer;transition:all .2s}
+
+/* ── GRID ── */
+.squish-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:1.25rem}
+.squish-card{background:var(--card);border-radius:24px;padding:1.25rem 1rem 1.1rem;box-shadow:0 4px 20px var(--shadow);cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:center;position:relative;overflow:hidden;animation:popIn .4s cubic-bezier(.34,1.56,.64,1) both;border:2px solid transparent}
+.squish-card:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 12px 40px var(--shadow)}
+.squish-card:active{transform:scale(.94)}
+.squish-card.locked{opacity:.7;filter:saturate(.4)}
+.squish-card.locked::before{content:'🔒';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:2.5rem;z-index:3;pointer-events:none}
+@keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+
+.rarity-badge{position:absolute;top:8px;left:8px;font-size:.65rem;font-weight:900;padding:2px 7px;border-radius:100px}
+.rarity-common{background:#E0E0E0;color:#555}
+.rarity-uncommon{background:#B8F0D4;color:#1A6040}
+.rarity-rare{background:#AADDFF;color:#0050A0}
+.rarity-epic{background:#D4BBFF;color:#5500AA}
+.rarity-legendary{background:linear-gradient(135deg,#FFE57A,#FF9500);color:#6A3000;animation:shimmer 2s linear infinite}
+@keyframes shimmer{0%,100%{opacity:1}50%{opacity:.7}}
+
+.owned-badge{position:absolute;top:8px;right:8px;background:#B8F0D4;color:#1A6040;font-size:.65rem;font-weight:900;padding:2px 7px;border-radius:100px}
+.wish-badge{position:absolute;top:8px;right:8px;background:#FFB3C6;color:#A0103A;font-size:.65rem;font-weight:900;padding:2px 7px;border-radius:100px}
+
+.squish-avatar{width:95px;height:95px;margin:0 auto .6rem;display:block;transition:transform .2s;filter:drop-shadow(0 3px 6px rgba(0,0,0,.1))}
+.squish-card:hover .squish-avatar{transform:scale(1.1) rotate(-3deg)}
+.squish-name{font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:.1rem}
+.squish-type{font-size:.7rem;font-weight:800;color:var(--sub);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem}
+.squish-price{display:flex;align-items:center;justify-content:center;gap:.3rem;font-weight:900;font-size:.85rem;color:#B06B00;margin-bottom:.6rem}
+.squish-price .coin-icon{font-size:.9rem}
+
+.stars-row{display:flex;justify-content:center;gap:1px;margin-bottom:.6rem}
+.star{font-size:.75rem;cursor:pointer;transition:transform .1s}
+.star:hover{transform:scale(1.3)}
+
+.card-btns{display:flex;gap:.35rem}
+.cbtn{flex:1;padding:.4rem .3rem;border-radius:100px;border:none;font-family:'Nunito',sans-serif;font-size:.7rem;font-weight:800;cursor:pointer;transition:all .15s}
+.cbtn:hover{transform:scale(1.06)}
+.cbtn-buy{background:linear-gradient(135deg,#FFE57A,#FFD700);color:#6A4000}
+.cbtn-wish{background:var(--pink);color:#A0103A}
+.cbtn-owned{background:var(--mint);color:#1A6040}
+.cbtn-dis{background:#eee;color:#aaa;cursor:not-allowed}
+[data-theme="dark"] .cbtn-dis{background:#333;color:#666}
+
+/* ── MY COLLECTION PAGE ── */
+.coll-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.coll-title{font-family:'Fredoka One',cursive;font-size:1.8rem;flex:1}
+.coll-tabs{display:flex;gap:.4rem}
+.coll-tab{padding:.45rem 1rem;border-radius:100px;border:2px solid var(--border);background:var(--card);font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;cursor:pointer;color:var(--sub);transition:all .2s}
+.coll-tab.active{background:var(--lav);border-color:var(--accent);color:var(--text)}
+[data-theme="dark"] .coll-tab.active{background:#3A2555}
+
+/* ── STATS PAGE ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}
+.stat-card{background:var(--card);border-radius:20px;padding:1.25rem;box-shadow:0 4px 16px var(--shadow);text-align:center}
+.stat-num{font-family:'Fredoka One',cursive;font-size:2.2rem;margin-bottom:.2rem}
+.stat-label{font-size:.78rem;font-weight:700;color:var(--sub)}
+.chart-wrap{background:var(--card);border-radius:20px;padding:1.5rem;box-shadow:0 4px 16px var(--shadow);margin-bottom:1.5rem}
+.chart-title{font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:1rem}
+.bar-chart{display:flex;flex-direction:column;gap:.6rem}
+.bar-row{display:flex;align-items:center;gap:.75rem}
+.bar-label{font-size:.78rem;font-weight:700;width:80px;text-align:right;flex-shrink:0;color:var(--sub)}
+.bar-track{flex:1;height:24px;background:var(--border);border-radius:100px;overflow:hidden}
+.bar-fill{height:100%;border-radius:100px;transition:width .8s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;padding-left:.5rem;font-size:.65rem;font-weight:900;color:white;white-space:nowrap}
+.bar-count{font-size:.75rem;font-weight:800;width:30px;color:var(--sub)}
+
+/* ── ACHIEVEMENTS PAGE ── */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.ach-card{background:var(--card);border-radius:20px;padding:1.25rem;box-shadow:0 4px 16px var(--shadow);display:flex;gap:.9rem;align-items:center;transition:transform .2s}
+.ach-card:hover{transform:translateY(-3px)}
+.ach-card.locked-ach{opacity:.5;filter:grayscale(.8)}
+.ach-icon{font-size:2.4rem;flex-shrink:0}
+.ach-info{flex:1}
+.ach-name{font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:.15rem}
+.ach-desc{font-size:.75rem;color:var(--sub);font-weight:600}
+.ach-prog{margin-top:.4rem;height:6px;background:var(--border);border-radius:100px;overflow:hidden}
+.ach-prog-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,#B06BFF,#FF7BAC);transition:width .6s}
+.ach-earned{font-size:.65rem;font-weight:900;color:#B06BFF;margin-top:.3rem}
+
+/* ── CUSTOM CREATOR ── */
+.creator-wrap{display:grid;grid-template-columns:1fr 300px;gap:2rem;align-items:start}
+@media(max-width:700px){.creator-wrap{grid-template-columns:1fr}}
+.creator-preview{position:sticky;top:80px;background:var(--card);border-radius:24px;padding:2rem;box-shadow:0 4px 24px var(--shadow);text-align:center}
+.creator-preview svg{width:160px;height:160px;margin:0 auto .75rem;display:block;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.preview-name{font-family:'Fredoka One',cursive;font-size:1.5rem;margin-bottom:.5rem}
+.creator-form{background:var(--card);border-radius:24px;padding:1.5rem;box-shadow:0 4px 24px var(--shadow)}
+.form-section{margin-bottom:1.5rem}
+.form-label{font-weight:800;font-size:.85rem;margin-bottom:.5rem;display:block;color:var(--sub);text-transform:uppercase;letter-spacing:.5px}
+.form-input{width:100%;padding:.65rem 1rem;border-radius:12px;border:2px solid var(--border);background:var(--bg);font-family:'Nunito',sans-serif;font-weight:700;color:var(--text);font-size:.9rem;outline:none;transition:border .2s}
+.form-input:focus{border-color:var(--accent)}
+.color-picker-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.color-swatch{width:36px;height:36px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:transform .15s,border-color .15s;flex-shrink:0}
+.color-swatch.selected,.color-swatch:hover{transform:scale(1.2);border-color:var(--accent)}
+.type-picker{display:flex;flex-wrap:wrap;gap:.4rem}
+.type-opt{padding:.4rem .9rem;border-radius:100px;border:2px solid var(--border);background:var(--bg);font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;cursor:pointer;color:var(--sub);transition:all .2s}
+.type-opt.selected{border-color:var(--accent);background:var(--lav);color:var(--text)}
+.save-custom-btn{width:100%;padding:.8rem;border-radius:100px;border:none;background:linear-gradient(135deg,#B06BFF,#FF7BAC);color:white;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;transition:all .2s;margin-top:1rem;box-shadow:0 4px 16px rgba(176,107,255,.3)}
+.save-custom-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(176,107,255,.4)}
+
+/* ── DAILY SPINS ── */
+.spin-section{text-align:center;padding:2rem 1rem}
+.spin-wheel-wrap{position:relative;width:260px;height:260px;margin:0 auto 2rem}
+.spin-wheel{width:260px;height:260px;border-radius:50%;position:relative;transition:transform 3s cubic-bezier(.17,.67,.12,.99);overflow:hidden;box-shadow:0 8px 32px rgba(176,107,255,.3)}
+.spin-btn{padding:.9rem 2.5rem;border-radius:100px;border:none;background:linear-gradient(135deg,#FFD700,#FF9500);color:#5A3000;font-family:'Nunito',sans-serif;font-size:1.1rem;font-weight:900;cursor:pointer;box-shadow:0 4px 20px rgba(255,165,0,.35);transition:all .2s}
+.spin-btn:hover{transform:scale(1.05) translateY(-2px)}
+.spin-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(26,10,50,.5);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:200;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--card);border-radius:28px;padding:2rem 1.75rem;max-width:420px;width:100%;position:relative;transform:scale(.85);transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 24px 80px rgba(100,50,180,.25);max-height:90vh;overflow-y:auto}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--border);border:none;border-radius:50%;width:32px;height:32px;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--text)}
+.modal-close:hover{background:var(--lav);transform:rotate(90deg)}
+.modal-avatar{width:140px;height:140px;margin:0 auto .75rem;display:block;animation:float 2.5s ease-in-out infinite}
+.modal-title{font-family:'Fredoka One',cursive;font-size:1.8rem;text-align:center;margin-bottom:.2rem}
+.modal-type{text-align:center;font-size:.78rem;font-weight:800;color:var(--sub);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem}
+.modal-desc{font-size:.88rem;color:var(--sub);text-align:center;line-height:1.6;margin-bottom:1rem}
+.modal-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1.25rem}
+.chip{padding:3px 12px;border-radius:100px;font-size:.73rem;font-weight:800}
+.modal-stars{display:flex;justify-content:center;gap:.3rem;margin-bottom.6rem}
+.modal-star{font-size:1.6rem;cursor:pointer;transition:transform .1s}
+.modal-star:hover{transform:scale(1.3)}
+.notes-input{width:100%;padding:.65rem .9rem;border-radius:12px;border:2px solid var(--border);background:var(--bg);font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:600;color:var(--text);resize:vertical;min-height:70px;outline:none;margin-top:.75rem;transition:border .2s}
+.notes-input:focus{border-color:var(--accent)}
+.modal-actions{display:flex;gap:.5rem;margin-top:1rem}
+.modal-actions button{flex:1;padding:.65rem;border-radius:100px;border:none;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:900;cursor:pointer;transition:all .2s}
+.modal-actions button:hover{transform:scale(1.04) translateY(-2px)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card);border:2px solid var(--border);border-radius:100px;padding:.65rem 1.5rem;font-weight:800;font-size:.88rem;box-shadow:0 8px 32px var(--shadow);z-index:999;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s;opacity:0;white-space:nowrap;color:var(--text)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ── BURST ── */
+.burst{position:fixed;pointer-events:none;z-index:9999;font-size:1.8rem;animation:burstA .9s forwards}
+@keyframes burstA{0%{transform:scale(0);opacity:1}60%{transform:scale(1.5) rotate(20deg);opacity:1}100%{transform:scale(2) translateY(-70px);opacity:0}}
+
+/* ── COIN RAIN ── */
+.coin-rain{position:fixed;pointer-events:none;z-index:9998;font-size:1.4rem;animation:coinFall 1.2s forwards}
+@keyframes coinFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+/* ── LOADING ── */
+.empty-state{grid-column:1/-1;text-align:center;padding:3rem 1rem}
+.empty-state .emoji{font-size:3.5rem}
+.empty-state p{font-family:'Fredoka One',cursive;font-size:1.2rem;color:var(--sub);margin-top:.75rem}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .squish-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .nav-tabs{display:none}
+  nav{justify-content:space-between}
+}
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:2px solid var(--border);z-index:50;padding:.5rem;justify-content:space-around}
+@media(max-width:600px){.mobile-nav{display:flex}}
+.mnav-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;font-family:'Nunito',sans-serif;font-size:.65rem;font-weight:800;color:var(--sub);cursor:pointer;padding:.3rem .6rem;border-radius:12px;transition:all .2s}
+.mnav-btn.active{color:var(--accent)}
+.mnav-btn span:first-child{font-size:1.3rem}
+
+/* ── SPINNER ── */
+.spin-container{display:flex;flex-direction:column;align-items:center;gap:1.5rem;padding:2rem}
+.slot-machine{display:flex;gap:.5rem;justify-content:center;margin:1rem 0}
+.slot-reel{width:90px;height:90px;border-radius:16px;border:3px solid var(--border);background:var(--card);overflow:hidden;position:relative;box-shadow:0 4px 16px var(--shadow)}
+.slot-inner{transition:transform .5s cubic-bezier(.25,.46,.45,.94)}
+.slot-item{width:90px;height:90px;display:flex;align-items:center;justify-content:center}
+.slot-item svg{width:70px;height:70px}
+
+.section-title{font-family:'Fredoka One',cursive;font-size:1.5rem;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+
+/* Scroll bar style */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--lav);border-radius:100px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">🌸 Squishworld</div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" onclick="goPage('shop',this)">🏪 Shop</button>
+    <button class="tab-btn" onclick="goPage('collection',this)">🧸 Collection</button>
+    <button class="tab-btn" onclick="goPage('stats',this)">📊 Stats</button>
+    <button class="tab-btn" onclick="goPage('achievements',this)">🏆 Achievements</button>
+    <button class="tab-btn" onclick="goPage('creator',this)">🎨 Creator</button>
+    <button class="tab-btn" onclick="goPage('daily',this)">🎲 Daily Spin</button>
+  </div>
+  <div class="nav-right">
+    <div class="nav-coins" id="coinDisplay" onclick="showCoinShop()"><span>🪙</span><span id="coinCount">0</span></div>
+    <button class="dark-toggle" onclick="toggleDark()" id="darkBtn">🌙</button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav">
+  <button class="mnav-btn active" onclick="goPage('shop',this)" id="mnav-shop"><span>🏪</span>Shop</button>
+  <button class="mnav-btn" onclick="goPage('collection',this)" id="mnav-collection"><span>🧸</span>Mine</button>
+  <button class="mnav-btn" onclick="goPage('stats',this)" id="mnav-stats"><span>📊</span>Stats</button>
+  <button class="mnav-btn" onclick="goPage('achievements',this)" id="mnav-achievements"><span>🏆</span>Goals</button>
+  <button class="mnav-btn" onclick="goPage('creator',this)" id="mnav-creator"><span>🎨</span>Make</button>
+  <button class="mnav-btn" onclick="goPage('daily',this)" id="mnav-daily"><span>🎲</span>Spin</button>
+</div>
+
+<!-- ===== SHOP PAGE ===== -->
+<div class="page active" id="page-shop">
+  <div class="shop-header">
+    <div class="shop-title">Squishy Shop ✨</div>
+    <div class="shop-subtitle">Collect them all! New squishies added regularly 🐣</div>
+  </div>
+  <div class="daily-deal" id="dailyDeal">
+    <div>
+      <div class="deal-label">⚡ Daily Deal! 50% off selected squishy</div>
+      <div style="font-size:.82rem;opacity:.9">Limited time offer — don't miss out!</div>
+    </div>
+    <div class="deal-timer" id="dealTimer">23:59:59</div>
+  </div>
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="sicon">🔍</span>
+      <input type="text" id="shopSearch" placeholder="Search squishies..." oninput="renderShop()">
+    </div>
+    <select class="sort-select" id="sortSelect" onchange="renderShop()">
+      <option value="default">Sort: Default</option>
+      <option value="price-asc">Price: Low → High</option>
+      <option value="price-desc">Price: High → Low</option>
+      <option value="name">Name A–Z</option>
+      <option value="rarity">By Rarity</option>
+    </select>
+  </div>
+  <div class="filter-row" id="shopFilters" style="margin-bottom:1rem"></div>
+  <div class="squish-grid" id="shopGrid"></div>
+</div>
+
+<!-- ===== COLLECTION PAGE ===== -->
+<div class="page" id="page-collection">
+  <div class="coll-header">
+    <div class="coll-title">My Collection 🧸</div>
+    <div class="coll-tabs">
+      <button class="coll-tab active" onclick="setCollTab('owned',this)">✅ Owned</button>
+      <button class="coll-tab" onclick="setCollTab('wishlist',this)">💖 Wishlist</button>
+      <button class="coll-tab" onclick="setCollTab('custom',this)">🎨 Custom</button>
+    </div>
+  </div>
+  <div class="squish-grid" id="collGrid"></div>
+</div>
+
+<!-- ===== STATS PAGE ===== -->
+<div class="page" id="page-stats">
+  <div class="section-title">📊 My Stats</div>
+  <div class="stats-grid" id="statsCards"></div>
+  <div class="chart-wrap">
+    <div class="chart-title">Collection by Type</div>
+    <div class="bar-chart" id="typeChart"></div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-title">Collection by Rarity</div>
+    <div class="bar-chart" id="rarityChart"></div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-title">Collection by Size</div>
+    <div class="bar-chart" id="sizeChart"></div>
+  </div>
+</div>
+
+<!-- ===== ACHIEVEMENTS PAGE ===== -->
+<div class="page" id="page-achievements">
+  <div class="section-title">🏆 Achievements</div>
+  <div class="ach-grid" id="achGrid"></div>
+</div>
+
+<!-- ===== CREATOR PAGE ===== -->
+<div class="page" id="page-creator">
+  <div class="section-title">🎨 Custom Squishy Creator</div>
+  <div class="creator-wrap">
+    <div class="creator-form">
+      <div class="form-section">
+        <label class="form-label">Name your squishy</label>
+        <input type="text" class="form-input" id="creatorName" placeholder="e.g. Sparkle the Cat" maxlength="30" oninput="updatePreview()">
+      </div>
+      <div class="form-section">
+        <label class="form-label">Choose type</label>
+        <div class="type-picker" id="typePicker"></div>
+      </div>
+      <div class="form-section">
+        <label class="form-label">Body color</label>
+        <div class="color-picker-row" id="bodyColorPicker"></div>
+      </div>
+      <div class="form-section">
+        <label class="form-label">Accent color</label>
+        <div class="color-picker-row" id="accentColorPicker"></div>
+      </div>
+      <div class="form-section">
+        <label class="form-label">Size</label>
+        <select class="form-input" id="creatorSize" onchange="updatePreview()">
+          <option value="5in">Mini (5in)</option>
+          <option value="8in">Small (8in)</option>
+          <option value="12in" selected>Medium (12in)</option>
+          <option value="16in">Large (16in)</option>
+        </select>
+      </div>
+      <div class="form-section">
+        <label class="form-label">Bio</label>
+        <textarea class="form-input" id="creatorBio" rows="3" placeholder="Write a fun backstory..." oninput="updatePreview()" style="resize:vertical"></textarea>
+      </div>
+      <button class="save-custom-btn" onclick="saveCustom()">💾 Save to My Collection (Free!)</button>
+    </div>
+    <div class="creator-preview">
+      <svg class="modal-avatar" id="previewSVG" viewBox="0 0 200 200" style="width:160px;height:160px"></svg>
+      <div class="preview-name" id="previewName">My Squishy</div>
+      <div style="font-size:.8rem;color:var(--sub);font-weight:700" id="previewType">Cat · 12in</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DAILY SPIN PAGE ===== -->
+<div class="page" id="page-daily">
+  <div class="section-title">🎲 Daily Spin & Earn</div>
+  <div class="spin-container">
+    <p style="color:var(--sub);font-weight:700;text-align:center">Spin once per day to win coins and rare squishies!</p>
+    <div class="slot-machine" id="slotMachine"></div>
+    <div id="spinResult" style="font-family:'Fredoka One',cursive;font-size:1.4rem;text-align:center;min-height:2rem;color:var(--accent)"></div>
+    <button class="spin-btn" id="spinBtn" onclick="doSpin()">🎰 SPIN! (Free Daily)</button>
+    <div style="color:var(--sub);font-size:.82rem;font-weight:700;text-align:center" id="spinStatus"></div>
+  </div>
+  <div style="padding:0 1rem">
+    <div class="section-title" style="font-size:1.1rem">🪙 Ways to Earn Coins</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem">
+      <div style="background:var(--card);border-radius:16px;padding:1rem;box-shadow:0 2px 12px var(--shadow)">
+        <div style="font-size:1.5rem;margin-bottom:.4rem">🎰</div>
+        <div style="font-weight:800;font-size:.9rem;margin-bottom:.2rem">Daily Spin</div>
+        <div style="font-size:.78rem;color:var(--sub)">Win 10–200 coins every day</div>
+      </div>
+      <div style="background:var(--card);border-radius:16px;padding:1rem;box-shadow:0 2px 12px var(--shadow)">
+        <div style="font-size:1.5rem;margin-bottom:.4rem">🏆</div>
+        <div style="font-weight:800;font-size:.9rem;margin-bottom:.2rem">Achievements</div>
+        <div style="font-size:.78rem;color:var(--sub)">Earn bonus coins for milestones</div>
+      </div>
+      <div style="background:var(--card);border-radius:16px;padding:1rem;box-shadow:0 2px 12px var(--shadow)">
+        <div style="font-size:1.5rem;margin-bottom:.4rem">⭐</div>
+        <div style="font-weight:800;font-size:.9rem;margin-bottom:.2rem">Rate Squishies</div>
+        <div style="font-size:.78rem;color:var(--sub)">+5 coins per new rating</div>
+      </div>
+      <div style="background:var(--card);border-radius:16px;padding:1rem;box-shadow:0 2px 12px var(--shadow)">
+        <div style="font-size:1.5rem;margin-bottom:.4rem">📝</div>
+        <div style="font-weight:800;font-size:.9rem;margin-bottom:.2rem">Write Notes</div>
+        <div style="font-size:.78rem;color:var(--sub)">+3 coins per note added</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleModalClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <svg class="modal-avatar" id="modalAvatar" viewBox="0 0 200 200"></svg>
+    <div class="rarity-badge" id="modalRarity" style="margin:0 auto .5rem;display:inline-block;position:relative;top:auto;left:auto"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-type" id="modalType"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <div class="modal-chips" id="modalChips"></div>
+    <div style="text-align:center;margin-bottom:.5rem">
+      <div style="font-size:.78rem;font-weight:800;color:var(--sub);margin-bottom:.3rem">YOUR RATING</div>
+      <div class="modal-stars" id="modalStars"></div>
+    </div>
+    <div>
+      <div style="font-size:.78rem;font-weight:800;color:var(--sub);margin-bottom:.3rem;margin-top:.75rem">PERSONAL NOTES</div>
+      <textarea class="notes-input" id="modalNotes" placeholder="Write your thoughts..." oninput="saveNote()" rows="3"></textarea>
+    </div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<!-- ===== COIN SHOP MODAL ===== -->
+<div class="modal-overlay" id="coinModalOverlay" onclick="if(event.target===this)closeCoinModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeCoinModal()">✕</button>
+    <div style="text-align:center;padding-bottom:1rem">
+      <div style="font-size:3rem;margin-bottom:.5rem">🪙</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:1.8rem;margin-bottom:.3rem">Your Coins</div>
+      <div style="font-family:'Fredoka One',cursive;font-size:2.5rem;color:#B06B00" id="coinModalCount">0</div>
+    </div>
+    <div style="font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:.75rem">💰 Coin Packages</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem" id="coinPackages"></div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════════
+
+const RARITY_ORDER = ['common','uncommon','rare','epic','legendary'];
+const RARITY_COLORS = {
+  common:'#888',uncommon:'#38C870',rare:'#3399FF',epic:'#9B6BFF',legendary:'#FF9500'
+};
+
+const SIZE_COLORS = {'5in':'#FFE599','8in':'#B8F0D4','12in':'#AADDFF','16in':'#D4BBFF'};
+const TYPE_EMOJIS = {Cat:'🐱',Bear:'🐻',Frog:'🐸',Bird:'🐣',Dog:'🐶',Unicorn:'🦄',Hippo:'🦛',Axolotl:'🦎',Penguin:'🐧',Dragon:'🐲',Bunny:'🐰',Shark:'🦈',Fox:'🦊',Owl:'🦉',Sloth:'🦥',Octopus:'🐙',Dinosaur:'🦕',Butterfly:'🦋',Hedgehog:'🦔',Elephant:'🐘',Panda:'🐼',Deer:'🦌',Koala:'🐨',Crab:'🦀',Narwhal:'🦄',Flamingo:'🦩',Lobster:'🦞',Chameleon:'🦎',Whale:'🐳',Jellyfish:'🪼',Turkey:'🦃',Raccoon:'🦝',Skunk:'🦨',Platypus:'🦆',Beaver:'🦫'};
+
+// ── Generate 100 squishies ──────────────────────────
+const BASE_NAMES = [
+  ['Cam','Mochi','Luna','Nova','Boba','Sakura','Peach','Coco','Lumi','Daisy'],
+  ['Brody','Bruno','Bear','Teddy','Oso','Kuma','Maple','Honey','Caramel','Snuggles'],
+  ['Marco','Froggy','Hops','Lily','Pond','Croaky','Verdant','Mossy','Dewdrop','Ribbit'],
+  ['Sunny','Pip','Yolk','Buttercup','Chirpy','Dawn','Breeze','Goldie','Lemon','Citrus'],
+  ['Pepper','Spot','Biscuit','Cookie','Waffle','Pancake','Pretzel','Noodle','Ramen','Bagel'],
+  ['Luna','Celeste','Stardust','Galaxy','Cosmo','Aurora','Prism','Crystal','Glitter','Opal'],
+  ['Hugo','Bubbles','Splash','Wade','River','Marsh','Muddy','Hipster','Chonky','Tank'],
+  ['Rosie','Lotus','Blossom','Petal','Flora','Spring','Dewey','Pinky','Coral','Poppy'],
+  ['Flip','Waddles','Tuxedo','Formal','Chilly','Igloo','Frost','Sleet','Blizzard','Arctic'],
+  ['Archie','Ember','Spark','Cinder','Blaze','Smoke','Ash','Flame','Pyro','Inferno'],
+  ['Blossom','Cottontail','Hops','Velvet','Flopsy','Clover','Thistle','Hazel','Willow','Fern'],
+  ['Reef','Finn','Jaws','Splash','Cove','Depth','Azure','Mako','Tide','Wave'],
+  ['Rusty','Ember','Maple','Ginger','Fox','Vixen','Blaze','Amber','Sable','Tawny'],
+  ['Hoot','Wise','Moony','Twilight','Shadow','Echo','Whisper','Sage','Orion','Stella'],
+  ['Snooze','Leaf','Slow','Mossy','Branch','Droop','Yawn','Nap','Cozy','Drowsy'],
+  ['Inky','Squirt','Ink','Puddles','Wave','Swirl','Splash','Drifter','Current','Vortex'],
+  ['Rex','Stomp','Fern','Claw','Roar','Fossil','Stone','Primal','Ancient','Jurassic'],
+  ['Flutter','Meadow','Pollen','Wing','Bloom','Nectar','Garden','Dew','Shimmer','Drift'],
+  ['Spike','Bramble','Prickle','Quill','Rustle','Waddle','Nutmeg','Chester','Hazel','Thistle'],
+  ['Peanut','Trunk','Stomp','Dumbo','Gentle','Grey','Savanna','Breeze','Sage','River']
+];
+
+const TYPES = Object.keys(TYPE_EMOJIS).slice(0,20);
+const BODY_COLORS = ['#FFB3C6','#D4BBFF','#B8F0D4','#FFE599','#FFCBA4','#AADDFF','#FFAFC5','#C4AAFF','#BFEFFF','#FFD4AA','#FFDDE1','#A8E6F0','#FFC8A2','#C8F0D4','#E8B4FF','#FFE0B2','#B2EBF2','#F8BBD9','#DCEDC8','#FFF9C4'];
+const ACC_COLORS = ['#FF7BAC','#9B6BFF','#38C870','#FFC106','#FF8C42','#7B52FF','#3399FF','#FF5C8A','#0099CC','#FF7733','#FF94A3','#00BCD4','#FF6B35','#2ECC71','#9B59B6','#F39C12','#1ABC9C','#E91E63','#3F51B5','#FF5722'];
+const SIZES = ['5in','8in','12in','16in'];
+const RARITIES = ['common','common','common','uncommon','uncommon','rare','epic','legendary'];
+const DESCS = [
+  "A soft and squishy friend who loves cozy afternoons and warm hugs.",
+  "This little buddy is always ready for an adventure or a snuggle session.",
+  "Known for their infectious smile and ability to make anyone's day better.",
+  "Dreams of starry nights and cotton candy clouds. Loves lullabies.",
+  "Has a secret collection of tiny hats and wears a different one each day.",
+  "Spends weekends baking marshmallow cookies for all the other squishies.",
+  "A night owl who loves stargazing and writing poems about the moon.",
+  "The friendliest squishy in the squad — always the first to offer a hug.",
+  "Obsessed with bubble baths and glitter. Their shimmer never fades.",
+  "Collects pebbles from magical beaches and keeps them in a tiny pouch.",
+];
+
+function makeSquishy(index) {
+  const typeIdx = Math.floor(index / 5) % TYPES.length;
+  const type = TYPES[typeIdx];
+  const names = BASE_NAMES[typeIdx % BASE_NAMES.length];
+  const name = names[index % names.length] + ' the ' + type;
+  const rarity = RARITIES[Math.floor(Math.random()*RARITIES.length)] || 'common';
+  const priceMap = {common:30,uncommon:60,rare:120,epic:250,legendary:600};
+  return {
+    id: index+1,
+    name,
+    type,
+    size: SIZES[index % SIZES.length],
+    color: BODY_COLORS[index % BODY_COLORS.length],
+    accent: ACC_COLORS[(index*3+7) % ACC_COLORS.length],
+    rarity,
+    price: priceMap[rarity],
+    desc: DESCS[index % DESCS.length],
+    traits: [rarity.charAt(0).toUpperCase()+rarity.slice(1), type, SIZES[index%SIZES.length]],
+    custom: false
+  };
+}
+
+// Seed random consistently
+let rngSeed = 42;
+function seededRand() { rngSeed = (rngSeed * 1664525 + 1013904223) & 0xffffffff; return Math.abs(rngSeed) / 0x80000000; }
+Math.random = seededRand;
+
+const SQUISHIES = Array.from({length:100}, (_,i) => makeSquishy(i));
+
+// Reset random
+Math.random = function(){ return seededRand(); };
+
+const ACHIEVEMENTS = [
+  {id:'first',icon:'🌟',name:'First Squishy!',desc:'Buy your first squishmallow',req:s=>s.owned.size>=1,coins:25},
+  {id:'five',icon:'🎉',name:'Starter Collection',desc:'Own 5 squishies',req:s=>s.owned.size>=5,coins:50},
+  {id:'ten',icon:'🔥',name:'Double Digits',desc:'Own 10 squishies',req:s=>s.owned.size>=10,coins:100},
+  {id:'twenty',icon:'💫',name:'Collector',desc:'Own 20 squishies',req:s=>s.owned.size>=20,coins:200},
+  {id:'fifty',icon:'👑',name:'Master Collector',desc:'Own 50 squishies',req:s=>s.owned.size>=50,coins:500},
+  {id:'all',icon:'🌈',name:'Complete!',desc:'Own all 100 squishies',req:s=>s.owned.size>=100,coins:2000},
+  {id:'legend',icon:'✨',name:'Legendary Owner',desc:'Own a legendary squishy',req:s=>[...s.owned].some(id=>{const sq=getSquishy(id);return sq&&sq.rarity==='legendary'}),coins:150},
+  {id:'rare5',icon:'💎',name:'Rare Taste',desc:'Own 5 rare or above squishies',req:s=>[...s.owned].filter(id=>{const sq=getSquishy(id);return sq&&['rare','epic','legendary'].includes(sq.rarity)}).length>=5,coins:200},
+  {id:'wishlist10',icon:'💖',name:'Dream Big',desc:'Add 10 items to your wishlist',req:s=>s.wishlist.size>=10,coins:30},
+  {id:'rated5',icon:'⭐',name:'Critic',desc:'Rate 5 squishies',req:s=>Object.keys(s.ratings).length>=5,coins:40},
+  {id:'rated20',icon:'🌠',name:'Super Critic',desc:'Rate 20 squishies',req:s=>Object.keys(s.ratings).length>=20,coins:100},
+  {id:'notes5',icon:'📝',name:'Journaler',desc:'Write notes on 5 squishies',req:s=>Object.values(s.notes).filter(n=>n&&n.trim()).length>=5,coins:50},
+  {id:'custom1',icon:'🎨',name:'Creator',desc:'Create a custom squishy',req:s=>s.customSquishies.length>=1,coins:60},
+  {id:'custom5',icon:'🖌️',name:'Artist',desc:'Create 5 custom squishies',req:s=>s.customSquishies.length>=5,coins:150},
+  {id:'spun',icon:'🎰',name:'Lucky Spin',desc:'Use the daily spin',req:s=>s.spinsUsed>=1,coins:20},
+  {id:'rich',icon:'🏦',name:'Coin Hoarder',desc:'Accumulate 1000 coins at once',req:s=>s.coins>=1000,coins:100},
+  {id:'allTypes',icon:'🦋',name:'Type Master',desc:'Own at least one of each animal type',req:s=>{const ownedTypes=new Set([...s.owned].map(id=>{const sq=getSquishy(id);return sq?sq.type:null}).filter(Boolean));return TYPES.every(t=>ownedTypes.has(t))},coins:500},
+];
+
+// ═══════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════
+let state = {
+  coins: 200,
+  owned: new Set(),
+  wishlist: new Set(),
+  ratings: {},
+  notes: {},
+  customSquishies: [],
+  spinsUsed: 0,
+  earnedAchs: new Set(),
+  lastSpin: null,
+  dealId: null,
+};
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem('squishworld_v2') || 'null');
+    if (s) {
+      state.coins = s.coins || 200;
+      state.owned = new Set(s.owned || []);
+      state.wishlist = new Set(s.wishlist || []);
+      state.ratings = s.ratings || {};
+      state.notes = s.notes || {};
+      state.customSquishies = s.customSquishies || [];
+      state.spinsUsed = s.spinsUsed || 0;
+      state.earnedAchs = new Set(s.earnedAchs || []);
+      state.lastSpin = s.lastSpin || null;
+      state.dealId = s.dealId || null;
+    }
+  } catch(e){}
+  // pick daily deal
+  const today = new Date().toDateString();
+  if (!state.dealId || state.dealId.date !== today) {
+    state.dealId = {id: SQUISHIES[Math.floor(Math.random()*SQUISHIES.length)].id, date: today};
+  }
+}
+
+function saveState() {
+  localStorage.setItem('squishworld_v2', JSON.stringify({
+    ...state,
+    owned: [...state.owned],
+    wishlist: [...state.wishlist],
+    earnedAchs: [...state.earnedAchs],
+  }));
+}
+
+function getSquishy(id) {
+  return SQUISHIES.find(s=>s.id===id) || state.customSquishies.find(s=>s.id===id);
+}
+
+// ═══════════════════════════════════════════════════
+//  SVG ENGINE
+// ═══════════════════════════════════════════════════
+function squishSVG(color, accent, type) {
+  const ears = {
+    Cat: `<polygon points="48,62 62,34 76,62" fill="${accent}" opacity=".9"/><polygon points="124,62 138,34 152,62" fill="${accent}" opacity=".9"/>`,
+    Bear: `<circle cx="62" cy="56" r="18" fill="${accent}" opacity=".9"/><circle cx="138" cy="56" r="18" fill="${accent}" opacity=".9"/>`,
+    Bunny: `<ellipse cx="70" cy="40" rx="12" ry="26" fill="${accent}" opacity=".9"/><ellipse cx="130" cy="40" rx="12" ry="26" fill="${accent}" opacity=".9"/>`,
+    Fox: `<polygon points="48,62 62,28 76,62" fill="${accent}" opacity=".9"/><polygon points="124,62 138,28 152,62" fill="${accent}" opacity=".9"/><polygon points="52,60 62,36 72,60" fill="${color}" opacity=".9"/>`,
+    Dog: `<ellipse cx="62" cy="52" rx="18" ry="14" fill="${accent}" opacity=".8"/><ellipse cx="138" cy="52" rx="18" ry="14" fill="${accent}" opacity=".8"/>`,
+    Deer: `<line x1="68" y1="60" x2="60" y2="28" stroke="${accent}" stroke-width="8" stroke-linecap="round"/><line x1="60" y1="28" x2="50" y2="20" stroke="${accent}" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="28" x2="70" y2="18" stroke="${accent}" stroke-width="6" stroke-linecap="round"/><line x1="132" y1="60" x2="140" y2="28" stroke="${accent}" stroke-width="8" stroke-linecap="round"/><line x1="140" y1="28" x2="150" y2="20" stroke="${accent}" stroke-width="6" stroke-linecap="round"/><line x1="140" y1="28" x2="130" y2="18" stroke="${accent}" stroke-width="6" stroke-linecap="round"/>`,
+    Narwhal: `<line x1="100" y1="62" x2="100" y2="18" stroke="${accent}" stroke-width="10" stroke-linecap="round"/>`,
+    Flamingo: `<ellipse cx="80" cy="45" rx="10" ry="20" fill="${accent}" opacity=".7" transform="rotate(-15,80,45)"/><ellipse cx="120" cy="45" rx="10" ry="20" fill="${accent}" opacity=".7" transform="rotate(15,120,45)"/>`,
+  };
+
+  const earSVG = ears[type] || '';
+
+  return `<defs>
+    <radialGradient id="bg${type}" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="${color}"/>
+    </radialGradient>
+    <radialGradient id="bel${type}" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="${color}" stop-opacity="0.5"/>
+    </radialGradient>
+    <filter id="shadow${type}">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.5"/>
+      <feOffset dx="2" dy="5"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.12"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  ${earSVG}
+  <ellipse cx="100" cy="122" rx="70" ry="66" fill="url(#bg${type})" filter="url(#shadow${type})"/>
+  <ellipse cx="100" cy="130" rx="42" ry="36" fill="url(#bel${type})"/>
+  <ellipse cx="80" cy="108" rx="10" ry="11" fill="${accent}" opacity=".9"/>
+  <ellipse cx="120" cy="108" rx="10" ry="11" fill="${accent}" opacity=".9"/>
+  <circle cx="78" cy="106" r="5" fill="#2A1A40"/>
+  <circle cx="118" cy="106" r="5" fill="#2A1A40"/>
+  <circle cx="76" cy="104" r="2" fill="white"/>
+  <circle cx="116" cy="104" r="2" fill="white"/>
+  <ellipse cx="100" cy="120" rx="5" ry="3.5" fill="${accent}"/>
+  <path d="M88,128 Q100,139 112,128" stroke="#2A1A40" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="67" cy="122" rx="10" ry="7" fill="${accent}" opacity=".35"/>
+  <ellipse cx="133" cy="122" rx="10" ry="7" fill="${accent}" opacity=".35"/>
+  <ellipse cx="82" cy="82" rx="13" ry="9" fill="white" opacity=".2" transform="rotate(-25,82,82)"/>`;
+}
+
+// ═══════════════════════════════════════════════════
+//  COIN DISPLAY
+// ═══════════════════════════════════════════════════
+function updateCoinDisplay() {
+  document.getElementById('coinCount').textContent = state.coins.toLocaleString();
+}
+
+// ═══════════════════════════════════════════════════
+//  SHOP
+// ═══════════════════════════════════════════════════
+let shopFilter = 'All';
+
+function renderShop() {
+  const q = document.getElementById('shopSearch').value.toLowerCase();
+  const sort = document.getElementById('sortSelect').value;
+  let items = SQUISHIES.filter(s => {
+    const matchType = shopFilter === 'All' || s.type === shopFilter;
+    const matchQ = !q || s.name.toLowerCase().includes(q) || s.type.toLowerCase().includes(q);
+    return matchType && matchQ;
+  });
+
+  if (sort === 'price-asc') items.sort((a,b) => a.price - b.price);
+  else if (sort === 'price-desc') items.sort((a,b) => b.price - a.price);
+  else if (sort === 'name') items.sort((a,b) => a.name.localeCompare(b.name));
+  else if (sort === 'rarity') items.sort((a,b) => RARITY_ORDER.indexOf(b.rarity) - RARITY_ORDER.indexOf(a.rarity));
+
+  const grid = document.getElementById('shopGrid');
+  if (!items.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="emoji">😢</div><p>No squishies found...</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = items.map((s, i) => {
+    const isOwned = state.owned.has(s.id);
+    const isWish = state.wishlist.has(s.id);
+    const isDeal = state.dealId && state.dealId.id === s.id;
+    const price = isDeal ? Math.floor(s.price * 0.5) : s.price;
+    const canAfford = state.coins >= price;
+    const rating = state.ratings[s.id] || 0;
+
+    return `<div class="squish-card ${isOwned?'':'locked'}" style="animation-delay:${(i%20)*0.03}s;${isDeal?'border-color:#FFD700;box-shadow:0 0 0 2px #FFD700,0 4px 20px rgba(255,200,0,.2)':''}" onclick="openModal(${s.id})">
+      <div class="rarity-badge rarity-${s.rarity}">${s.rarity}</div>
+      ${isOwned?`<div class="owned-badge">✓ Owned</div>`:isWish?`<div class="wish-badge">♡ Wish</div>`:''}
+      ${isDeal?`<div style="position:absolute;bottom:8px;left:8px;background:#FFD700;color:#6A3000;font-size:.6rem;font-weight:900;padding:1px 6px;border-radius:100px">⚡ DEAL</div>`:''}
+      <svg class="squish-avatar" viewBox="0 0 200 200">${squishSVG(s.color,s.accent,s.type)}</svg>
+      <div class="squish-name">${s.name}</div>
+      <div class="squish-type">${TYPE_EMOJIS[s.type]||''} ${s.type}</div>
+      <div class="stars-row">${[1,2,3,4,5].map(n=>`<span class="star" onclick="event.stopPropagation();rateSquish(${s.id},${n})">${n<=rating?'⭐':'☆'}</span>`).join('')}</div>
+      <div class="squish-price">${isDeal?`<s style="font-weight:600;color:#aaa;font-size:.75rem">${s.price}</s> `:''}<span class="coin-icon">🪙</span>${price.toLocaleString()}</div>
+      <div class="card-btns" onclick="event.stopPropagation()">
+        ${isOwned
+          ? `<button class="cbtn cbtn-owned" onclick="openModal(${s.id})">✓ Owned</button>`
+          : `<button class="cbtn ${canAfford?'cbtn-buy':'cbtn-dis'}" onclick="buySquishy(${s.id})" ${!canAfford?'disabled':''}>🪙 Buy</button>`}
+        <button class="cbtn ${isWish?'cbtn-owned':'cbtn-wish'}" onclick="toggleWish(${s.id})">${isWish?'♥':'♡'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderShopFilters() {
+  const types = ['All', ...TYPES];
+  document.getElementById('shopFilters').innerHTML = types.map(t =>
+    `<button class="filter-btn ${t===shopFilter?'active':''}" onclick="setShopFilter('${t}')">${t==='All'?'🌸 All':((TYPE_EMOJIS[t]||'')+' '+t)}</button>`
+  ).join('');
+}
+
+function setShopFilter(t) { shopFilter = t; renderShopFilters(); renderShop(); }
+
+// ═══════════════════════════════════════════════════
+//  ACTIONS
+// ═══════════════════════════════════════════════════
+function buySquishy(id) {
+  const s = getSquishy(id);
+  if (!s || state.owned.has(s.id)) return;
+  const isDeal = state.dealId && state.dealId.id === s.id;
+  const price = isDeal ? Math.floor(s.price * 0.5) : s.price;
+  if (state.coins < price) { showToast('❌ Not enough coins! Spin daily or earn more.'); return; }
+  state.coins -= price;
+  state.owned.add(s.id);
+  state.wishlist.delete(s.id);
+  saveState(); updateCoinDisplay(); renderShop();
+  burst(window.innerWidth/2, window.innerHeight/2, '✨');
+  showToast(`🎉 You got ${s.name}!`);
+  checkAchievements();
+}
+
+function toggleWish(id) {
+  if (state.owned.has(id)) return;
+  if (state.wishlist.has(id)) state.wishlist.delete(id);
+  else state.wishlist.add(id);
+  saveState(); renderShop();
+  if (currentModal === id) openModal(id);
+  checkAchievements();
+}
+
+function rateSquish(id, stars) {
+  const hadRating = !!state.ratings[id];
+  state.ratings[id] = stars;
+  if (!hadRating) { state.coins += 5; updateCoinDisplay(); showToast('⭐ +5 coins for rating!'); }
+  saveState(); renderShop();
+  if (currentModal === id) openModal(id);
+  checkAchievements();
+}
+
+// ═══════════════════════════════════════════════════
+//  MODAL
+// ═══════════════════════════════════════════════════
+let currentModal = null;
+
+function openModal(id) {
+  const s = getSquishy(id);
+  if (!s) return;
+  currentModal = id;
+  document.getElementById('modalAvatar').innerHTML = squishSVG(s.color, s.accent, s.type);
+  document.getElementById('modalTitle').textContent = s.name;
+  document.getElementById('modalTitle').style.color = s.accent;
+  document.getElementById('modalType').textContent = (TYPE_EMOJIS[s.type]||'') + ' ' + s.type + ' · ' + s.size;
+  document.getElementById('modalDesc').textContent = s.desc;
+
+  const rb = document.getElementById('modalRarity');
+  rb.className = 'rarity-badge rarity-'+(s.rarity||'common');
+  rb.textContent = s.rarity||'';
+
+  const chips = document.getElementById('modalChips');
+  chips.innerHTML = (s.traits||[]).map(t=>`<span class="chip" style="background:${s.color};color:${s.accent}">${t}</span>`).join('') +
+    `<span class="chip" style="background:${SIZE_COLORS[s.size]||'#eee'};color:#3A2060">${s.size}</span>`;
+
+  // Stars
+  const rating = state.ratings[id] || 0;
+  document.getElementById('modalStars').innerHTML = [1,2,3,4,5].map(n =>
+    `<span class="modal-star" onclick="rateSquish(${id},${n})">${n<=rating?'⭐':'☆'}</span>`
+  ).join('');
+
+  // Notes
+  const notesEl = document.getElementById('modalNotes');
+  notesEl.value = state.notes[id] || '';
+  notesEl.dataset.id = id;
+
+  // Actions
+  const isOwned = state.owned.has(id);
+  const isWish = state.wishlist.has(id);
+  const isDeal = state.dealId && state.dealId.id === id;
+  const price = isDeal ? Math.floor(s.price*0.5) : s.price;
+  const canAfford = state.coins >= price;
+  const isCustom = !!state.customSquishies.find(c=>c.id===id);
+
+  document.getElementById('modalActions').innerHTML = isOwned
+    ? `<button style="background:var(--mint);color:#1A6040" onclick="closeModal()">✓ In Collection</button>
+       ${!isCustom?`<button style="background:#fee;color:#c00" onclick="sellSquishy(${id})">💸 Sell (${Math.floor(price/2)}🪙)</button>`:'<button style="background:#fee;color:#c00" onclick="removeCustom(${id})">🗑️ Remove</button>'}`
+    : `<button style="background:linear-gradient(135deg,#FFE57A,#FFD700);color:#6A4000;${!canAfford?'opacity:.5;cursor:not-allowed':''}" onclick="${canAfford?`buySquishy(${id});closeModal()`:'showToast(\"Not enough coins!\")'}" ${!canAfford?'disabled':''}>🪙 Buy for ${price}</button>
+       <button style="background:${isWish?'var(--pink)':'#f5f0ff'};color:${isWish?'#A0103A':'var(--text)'}" onclick="toggleWish(${id})">
+         ${isWish?'♥ Wishlisted':'♡ Wishlist'}
+       </button>`;
+
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function saveNote() {
+  const el = document.getElementById('modalNotes');
+  const id = parseInt(el.dataset.id);
+  const hadNote = !!(state.notes[id]&&state.notes[id].trim());
+  state.notes[id] = el.value;
+  if (!hadNote && el.value.trim()) { state.coins += 3; updateCoinDisplay(); }
+  saveState(); checkAchievements();
+}
+
+function sellSquishy(id) {
+  const s = getSquishy(id);
+  if (!s || !state.owned.has(id)) return;
+  const gain = Math.floor(s.price/2);
+  state.owned.delete(id);
+  state.coins += gain;
+  saveState(); updateCoinDisplay(); renderShop(); renderCollection(); closeModal();
+  showToast(`💸 Sold for ${gain} coins`);
+}
+
+function handleModalClick(e) { if (e.target === document.getElementById('modalOverlay')) closeModal(); }
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); currentModal = null; }
+
+// ═══════════════════════════════════════════════════
+//  COLLECTION
+// ═══════════════════════════════════════════════════
+let collTab = 'owned';
+function setCollTab(t, el) {
+  collTab = t;
+  document.querySelectorAll('.coll-tab').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderCollection();
+}
+
+function renderCollection() {
+  const grid = document.getElementById('collGrid');
+  let items;
+  if (collTab === 'owned') {
+    items = SQUISHIES.filter(s => state.owned.has(s.id));
+  } else if (collTab === 'wishlist') {
+    items = SQUISHIES.filter(s => state.wishlist.has(s.id));
+  } else {
+    items = state.customSquishies;
+  }
+
+  if (!items.length) {
+    const msgs = {owned:"You haven't bought any squishies yet! Visit the Shop 🏪",wishlist:"Your wishlist is empty! Add squishies you want 💖",custom:"You haven't created any custom squishies yet! Try the Creator 🎨"};
+    grid.innerHTML = `<div class="empty-state"><div class="emoji">${collTab==='owned'?'🧸':collTab==='wishlist'?'💖':'🎨'}</div><p>${msgs[collTab]}</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = items.map((s,i) => {
+    const rating = state.ratings[s.id] || 0;
+    return `<div class="squish-card" style="animation-delay:${i*0.03}s" onclick="openModal(${s.id})">
+      <div class="rarity-badge rarity-${s.rarity||'common'}">${s.rarity||'custom'}</div>
+      <svg class="squish-avatar" viewBox="0 0 200 200">${squishSVG(s.color,s.accent,s.type)}</svg>
+      <div class="squish-name">${s.name}</div>
+      <div class="squish-type">${TYPE_EMOJIS[s.type]||'🐾'} ${s.type}</div>
+      <div class="stars-row">${[1,2,3,4,5].map(n=>`<span class="star">${n<=rating?'⭐':'☆'}</span>`).join('')}</div>
+      ${state.notes[s.id]?`<div style="font-size:.68rem;color:var(--sub);font-style:italic;margin-top:.2rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%">"${state.notes[s.id].substring(0,40)}..."</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════
+//  STATS
+// ═══════════════════════════════════════════════════
+function renderStats() {
+  const owned = state.owned.size;
+  const total = SQUISHIES.length;
+  const pct = total > 0 ? Math.round(owned/total*100) : 0;
+  const totalSpent = [...state.owned].reduce((sum,id)=>{const s=getSquishy(id);return sum+(s?s.price:0);},0);
+  const avgRating = Object.values(state.ratings).length > 0
+    ? (Object.values(state.ratings).reduce((a,b)=>a+b,0)/Object.values(state.ratings).length).toFixed(1)
+    : '—';
+
+  document.getElementById('statsCards').innerHTML = [
+    {num: owned, label: 'Squishies Owned', color: '#B06BFF'},
+    {num: pct+'%', label: 'Collection Complete', color: '#FF7BAC'},
+    {num: state.coins.toLocaleString(), label: 'Coins', color: '#FFD700'},
+    {num: state.wishlist.size, label: 'On Wishlist', color: '#FF5C8A'},
+    {num: Object.keys(state.ratings).length, label: 'Rated', color: '#38C870'},
+    {num: avgRating, label: 'Avg Rating', color: '#3399FF'},
+    {num: state.customSquishies.length, label: 'Custom Created', color: '#FF8C42'},
+    {num: [...state.earnedAchs].length, label: 'Achievements', color: '#9B6BFF'},
+  ].map(s => `<div class="stat-card"><div class="stat-num" style="color:${s.color}">${s.num}</div><div class="stat-label">${s.label}</div></div>`).join('');
+
+  // Type chart
+  const typeCounts = {};
+  TYPES.forEach(t => typeCounts[t] = 0);
+  [...state.owned].forEach(id => { const s = getSquishy(id); if(s) typeCounts[s.type] = (typeCounts[s.type]||0) + 1; });
+  const maxType = Math.max(...Object.values(typeCounts), 1);
+  document.getElementById('typeChart').innerHTML = Object.entries(typeCounts).filter(([,v])=>v>0).sort(([,a],[,b])=>b-a).slice(0,10).map(([type,count]) =>
+    `<div class="bar-row">
+      <div class="bar-label">${TYPE_EMOJIS[type]||''} ${type}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${count/maxType*100}%;background:${ACC_COLORS[TYPES.indexOf(type)%ACC_COLORS.length]}">${count}</div></div>
+      <div class="bar-count">${count}</div>
+    </div>`).join('') || '<div style="color:var(--sub);font-size:.85rem">Nothing yet! Buy some squishies first 🛒</div>';
+
+  // Rarity chart
+  const rarCounts = {common:0,uncommon:0,rare:0,epic:0,legendary:0};
+  [...state.owned].forEach(id => { const s = getSquishy(id); if(s) rarCounts[s.rarity] = (rarCounts[s.rarity]||0)+1; });
+  const maxRar = Math.max(...Object.values(rarCounts), 1);
+  document.getElementById('rarityChart').innerHTML = RARITY_ORDER.map(r =>
+    `<div class="bar-row">
+      <div class="bar-label">${r}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${rarCounts[r]/maxRar*100}%;background:${RARITY_COLORS[r]}">${rarCounts[r]}</div></div>
+      <div class="bar-count">${rarCounts[r]}</div>
+    </div>`).join('');
+
+  // Size chart
+  const sizeCounts = {'5in':0,'8in':0,'12in':0,'16in':0};
+  [...state.owned].forEach(id => { const s = getSquishy(id); if(s) sizeCounts[s.size] = (sizeCounts[s.size]||0)+1; });
+  const maxSize = Math.max(...Object.values(sizeCounts), 1);
+  document.getElementById('sizeChart').innerHTML = Object.entries(sizeCounts).map(([size, count]) =>
+    `<div class="bar-row">
+      <div class="bar-label">${size}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${count/maxSize*100}%;background:${SIZE_COLORS[size]};color:#3A2060">${count}</div></div>
+      <div class="bar-count">${count}</div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+//  ACHIEVEMENTS
+// ═══════════════════════════════════════════════════
+function checkAchievements() {
+  ACHIEVEMENTS.forEach(a => {
+    if (!state.earnedAchs.has(a.id) && a.req(state)) {
+      state.earnedAchs.add(a.id);
+      state.coins += a.coins;
+      saveState(); updateCoinDisplay();
+      showToast(`🏆 Achievement: "${a.name}"! +${a.coins} coins`);
+      burst(window.innerWidth/2, window.innerHeight/3, '🏆');
+    }
+  });
+  saveState();
+}
+
+function renderAchievements() {
+  document.getElementById('achGrid').innerHTML = ACHIEVEMENTS.map(a => {
+    const earned = state.earnedAchs.has(a.id);
+    return `<div class="ach-card ${earned?'':'locked-ach'}">
+      <div class="ach-icon">${a.icon}</div>
+      <div class="ach-info">
+        <div class="ach-name">${a.name}</div>
+        <div class="ach-desc">${a.desc}</div>
+        <div class="ach-earned">${earned ? `✓ Earned! +${a.coins} coins` : `🔒 Reward: ${a.coins} coins`}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════
+//  CREATOR
+// ═══════════════════════════════════════════════════
+const CREATOR_COLORS = ['#FFB3C6','#D4BBFF','#B8F0D4','#FFE599','#FFCBA4','#AADDFF','#FFAFC5','#C4AAFF','#BFEFFF','#FFD4AA','#E8B4FF','#C8F0D4','#FFC8A2','#B2EBF2','#FFF9C4','#F8BBD9'];
+let creatorState = { name:'', type: TYPES[0], bodyColor: CREATOR_COLORS[0], accentColor: ACC_COLORS[0], size: '12in', bio: '' };
+
+function initCreator() {
+  const tp = document.getElementById('typePicker');
+  tp.innerHTML = TYPES.map(t =>
+    `<button class="type-opt ${t===creatorState.type?'selected':''}" onclick="setCreatorType('${t}')">${TYPE_EMOJIS[t]||'🐾'} ${t}</button>`
+  ).join('');
+
+  const bp = document.getElementById('bodyColorPicker');
+  bp.innerHTML = CREATOR_COLORS.map(c =>
+    `<div class="color-swatch ${c===creatorState.bodyColor?'selected':''}" style="background:${c}" onclick="setCreatorBodyColor('${c}')"></div>`
+  ).join('');
+
+  const ap = document.getElementById('accentColorPicker');
+  ap.innerHTML = ACC_COLORS.slice(0,16).map(c =>
+    `<div class="color-swatch ${c===creatorState.accentColor?'selected':''}" style="background:${c}" onclick="setCreatorAccentColor('${c}')"></div>`
+  ).join('');
+
+  updatePreview();
+}
+
+function setCreatorType(t) { creatorState.type=t; document.querySelectorAll('.type-opt').forEach(b=>{b.classList.toggle('selected',b.textContent.includes(t))}); updatePreview(); }
+function setCreatorBodyColor(c) { creatorState.bodyColor=c; document.querySelectorAll('#bodyColorPicker .color-swatch').forEach(s=>{s.classList.toggle('selected',s.style.background===c)}); updatePreview(); }
+function setCreatorAccentColor(c) { creatorState.accentColor=c; document.querySelectorAll('#accentColorPicker .color-swatch').forEach(s=>{s.classList.toggle('selected',s.style.background===c)}); updatePreview(); }
+
+function updatePreview() {
+  creatorState.name = document.getElementById('creatorName').value || 'My Squishy';
+  creatorState.size = document.getElementById('creatorSize').value;
+  creatorState.bio = document.getElementById('creatorBio').value;
+  document.getElementById('previewSVG').innerHTML = squishSVG(creatorState.bodyColor, creatorState.accentColor, creatorState.type);
+  document.getElementById('previewName').textContent = creatorState.name;
+  document.getElementById('previewType').textContent = creatorState.type + ' · ' + creatorState.size;
+}
+
+function saveCustom() {
+  if (!creatorState.name || creatorState.name === 'My Squishy') {
+    showToast('✏️ Give your squishy a name first!'); return;
+  }
+  const custom = {
+    id: Date.now(),
+    name: creatorState.name,
+    type: creatorState.type,
+    size: creatorState.size,
+    color: creatorState.bodyColor,
+    accent: creatorState.accentColor,
+    rarity: 'custom',
+    price: 0,
+    desc: creatorState.bio || 'A one-of-a-kind custom squishy made with love! ✨',
+    traits: ['Custom','Unique',creatorState.type],
+    custom: true
+  };
+  state.customSquishies.push(custom);
+  saveState();
+  showToast(`🎨 "${custom.name}" saved to your collection!`);
+  burst(window.innerWidth/2, window.innerHeight/2, '🎨');
+  checkAchievements();
+  goPage('collection');
+  setCollTab('custom');
+}
+
+function removeCustom(id) {
+  state.customSquishies = state.customSquishies.filter(s=>s.id!==id);
+  saveState(); closeModal(); renderCollection();
+}
+
+// ═══════════════════════════════════════════════════
+//  DAILY SPIN
+// ═══════════════════════════════════════════════════
+const SPIN_REWARDS = [
+  {label:'10 coins', coins:10, emoji:'🪙'},
+  {label:'25 coins', coins:25, emoji:'💰'},
+  {label:'50 coins', coins:50, emoji:'🤑'},
+  {label:'100 coins', coins:100, emoji:'💎'},
+  {label:'200 coins', coins:200, emoji:'👑'},
+  {label:'Try again!', coins:0, emoji:'😅'},
+  {label:'5 coins', coins:5, emoji:'🪙'},
+  {label:'75 coins', coins:75, emoji:'🌟'},
+];
+
+let isSpinning = false;
+
+function initSlots() {
+  const machine = document.getElementById('slotMachine');
+  machine.innerHTML = [0,1,2].map(i => `
+    <div class="slot-reel">
+      <div class="slot-inner" id="reel${i}" style="transform:translateY(0)">
+        ${SQUISHIES.slice(0,8).map(s=>`<div class="slot-item"><svg viewBox="0 0 200 200">${squishSVG(s.color,s.accent,s.type)}</svg></div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function canSpinToday() {
+  if (!state.lastSpin) return true;
+  return new Date(state.lastSpin).toDateString() !== new Date().toDateString();
+}
+
+function updateSpinUI() {
+  const btn = document.getElementById('spinBtn');
+  const status = document.getElementById('spinStatus');
+  if (!canSpinToday()) {
+    btn.disabled = true;
+    btn.textContent = '✅ Come back tomorrow!';
+    status.textContent = 'You\'ve already spun today. See you tomorrow! 🌙';
+  } else {
+    btn.disabled = false;
+    btn.textContent = '🎰 SPIN! (Free Daily)';
+    status.textContent = 'Ready to spin! Spin once per day for free coins and surprises.';
+  }
+}
+
+function doSpin() {
+  if (!canSpinToday() || isSpinning) return;
+  isSpinning = true;
+  document.getElementById('spinBtn').disabled = true;
+  document.getElementById('spinResult').textContent = '🎰 Spinning...';
+
+  const rewardIdx = Math.floor(Math.random() * SPIN_REWARDS.length);
+  const reward = SPIN_REWARDS[rewardIdx];
+
+  [0,1,2].forEach((i, pos) => {
+    const reel = document.getElementById(`reel${i}`);
+    const offset = (Math.floor(Math.random()*5)+3) * 90;
+    setTimeout(() => {
+      reel.style.transition = `transform ${1.5+pos*0.4}s cubic-bezier(.25,.46,.45,.94)`;
+      reel.style.transform = `translateY(-${offset}px)`;
+    }, pos * 100);
+  });
+
+  setTimeout(() => {
+    state.coins += reward.coins;
+    state.lastSpin = new Date().toISOString();
+    state.spinsUsed = (state.spinsUsed||0) + 1;
+    saveState(); updateCoinDisplay();
+    document.getElementById('spinResult').textContent = `${reward.emoji} ${reward.label}!`;
+    if (reward.coins > 0) {
+      for (let i=0;i<8;i++) setTimeout(()=>coinRain(), i*120);
+    }
+    isSpinning = false;
+    updateSpinUI();
+    checkAchievements();
+  }, 2500);
+}
+
+// ═══════════════════════════════════════════════════
+//  COIN SHOP
+// ═══════════════════════════════════════════════════
+const COIN_PACKAGES = [
+  {label:'🪙 100 coins', amount:100, price:'$0.99', color:'#FFE599'},
+  {label:'💰 500 coins', amount:500, price:'$3.99', color:'#FFD700'},
+  {label:'💎 1200 coins', amount:1200, price:'$7.99', color:'#AADDFF'},
+  {label:'👑 3000 coins', amount:3000, price:'$17.99', color:'#D4BBFF'},
+];
+
+function showCoinShop() {
+  document.getElementById('coinModalCount').textContent = state.coins.toLocaleString();
+  document.getElementById('coinPackages').innerHTML = COIN_PACKAGES.map(p =>
+    `<button onclick="buyCoinPack(${p.amount})" style="background:${p.color};border:none;border-radius:14px;padding:1rem;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:.82rem;color:#3A2060;transition:transform .2s;box-shadow:0 2px 8px rgba(0,0,0,.1)" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      <div style="font-size:1.3rem;margin-bottom:.3rem">${p.label.split(' ')[0]}</div>
+      <div style="font-weight:900">${p.label.split(' ').slice(1).join(' ')}</div>
+      <div style="font-size:.75rem;opacity:.8;margin-top:.2rem">${p.price}</div>
+    </button>`
+  ).join('');
+  document.getElementById('coinModalOverlay').classList.add('open');
+}
+
+function closeCoinModal() { document.getElementById('coinModalOverlay').classList.remove('open'); }
+
+function buyCoinPack(amount) {
+  state.coins += amount;
+  saveState(); updateCoinDisplay();
+  closeCoinModal();
+  showToast(`🪙 +${amount} coins added!`);
+  for (let i=0;i<12;i++) setTimeout(()=>coinRain(), i*80);
+  checkAchievements();
+}
+
+// ═══════════════════════════════════════════════════
+//  DEAL TIMER
+// ═══════════════════════════════════════════════════
+function updateDealTimer() {
+  const now = new Date();
+  const end = new Date(); end.setHours(23,59,59,999);
+  const diff = end - now;
+  const h = Math.floor(diff/3600000), m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
+  const el = document.getElementById('dealTimer');
+  if(el) el.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+// ═══════════════════════════════════════════════════
+//  DARK MODE
+// ═══════════════════════════════════════════════════
+function toggleDark() {
+  const isDark = document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme', isDark?'light':'dark');
+  document.getElementById('darkBtn').textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('squishworld_theme', isDark?'light':'dark');
+}
+
+// ═══════════════════════════════════════════════════
+//  EFFECTS
+// ═══════════════════════════════════════════════════
+function burst(x, y, emoji) {
+  for (let i=0; i<4; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'burst';
+      el.textContent = emoji;
+      el.style.left = (x + (Math.random()-0.5)*80) + 'px';
+      el.style.top = (y + (Math.random()-0.5)*80) + 'px';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 1000);
+    }, i*80);
+  }
+}
+
+function coinRain() {
+  const el = document.createElement('div');
+  el.className = 'coin-rain';
+  el.textContent = '🪙';
+  el.style.left = Math.random() * window.innerWidth + 'px';
+  el.style.top = '-30px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 1300);
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// ═══════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════
+function goPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.tab-btn,.mnav-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+
+  // Also sync mobile nav
+  const mnav = document.getElementById('mnav-'+name);
+  if(mnav) mnav.classList.add('active');
+
+  // Lazy render
+  if (name === 'stats') renderStats();
+  if (name === 'achievements') renderAchievements();
+  if (name === 'collection') renderCollection();
+  if (name === 'daily') updateSpinUI();
+}
+
+// ═══════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════
+loadState();
+const savedTheme = localStorage.getItem('squishworld_theme');
+if (savedTheme === 'dark') { document.documentElement.setAttribute('data-theme','dark'); document.getElementById('darkBtn').textContent = '☀️'; }
+
+updateCoinDisplay();
+renderShopFilters();
+renderShop();
+initCreator();
+initSlots();
+updateDealTimer();
+setInterval(updateDealTimer, 1000);
+checkAchievements();
+</script>
+</body>
+</html>
